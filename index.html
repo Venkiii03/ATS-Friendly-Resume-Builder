@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy-block">
+        <div class="toolbar-copy">
+          <p class="eyebrow">Resume Studio</p>
+          <h1>Simple resume builder for polished ATS-ready resumes.</h1>
+          <p class="hero-subcopy">Import, edit, score, preview, and export in one clean workspace.</p>
+        </div>
+        <div class="hero-actions">
+          <button id="previewToggle" class="ghost-button" type="button">Print Preview</button>
+          <button id="sampleButton" class="primary-button" type="button">Load Sample Resume</button>
+          <button id="printButton" class="ghost-button" type="button">Export PDF</button>
+          <label class="ghost-button import-button">
+            Import Resume
+            <input id="importInput" type="file" accept=".json,.txt,.md" hidden>
+          </label>
+        </div>
+      </div>
+
+      <div class="hero-metrics">
+        <article class="metric-card">
+          <p class="metric-label">Stored resumes</p>
+          <p class="metric-value" id="resumeCount">0</p>
+        </article>
+        <article class="metric-card">
+          <p class="metric-label">Selected template</p>
+          <p class="metric-value metric-value-small" id="activeTemplateLabel">ATS Standard</p>
+        </article>
+        <article class="metric-card">
+          <p class="metric-label">Last action</p>
+          <p class="metric-caption" id="statusText">Ready to build.</p>
+        </article>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel editor-panel">
+        <div class="panel-header">
+          <div>
+            <p class="section-label">Editor</p>
+            <h2 id="formTitle">Create Resume</h2>
+          </div>
+          <button id="resetButton" class="ghost-button" type="button">New Resume</button>
+        </div>
+
+        <form id="resumeForm" class="resume-form">
+          <div class="ats-tip">
+            ATS tip: use exact keywords from the job description, keep bullet points measurable, and prefer standard section names.
+          </div>
+
+          <div class="field-grid">
+            <label>
+              Full Name
+              <input id="fullName" name="fullName" type="text" placeholder="Jane Doe" required>
+            </label>
+            <label>
+              Job Title
+              <input id="jobTitle" name="jobTitle" type="text" placeholder="Software Engineer" required>
+            </label>
+            <label>
+              Email
+              <input id="email" name="email" type="email" placeholder="jane@email.com" required>
+            </label>
+            <label>
+              Phone
+              <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" required>
+            </label>
+            <label>
+              Website
+              <input id="website" name="website" type="text" placeholder="janedoe.dev">
+            </label>
+            <label>
+              LinkedIn
+              <input id="linkedin" name="linkedin" type="text" placeholder="linkedin.com/in/janedoe">
+            </label>
+            <label class="full-span">
+              Address
+              <input id="address" name="address" type="text" placeholder="Hyderabad, India">
+            </label>
+            <label class="full-span">
+              Professional Summary
+              <textarea id="summary" name="summary" rows="4" placeholder="Example: Software engineer with 5+ years of experience in JavaScript, React, Node.js, REST APIs, and cloud deployment." required></textarea>
+            </label>
+            <label>
+              Template
+              <select id="template" name="template">
+                <option value="ats">ATS Standard</option>
+                <option value="minimal">Minimal</option>
+                <option value="classic">Classic</option>
+                <option value="compact">Compact</option>
+                <option value="executive">Executive</option>
+                <option value="modern">Modern</option>
+              </select>
+            </label>
+            <label>
+              Accent Color
+              <input id="accentColor" name="accentColor" type="color" value="#111111">
+            </label>
+            <label>
+              Target Length
+              <select id="pageTarget" name="pageTarget">
+                <option value="1">1 Page</option>
+                <option value="2">2 Pages</option>
+              </select>
+            </label>
+            <label>
+              Fit Mode
+              <select id="fitMode" name="fitMode">
+                <option value="auto">Auto Fit</option>
+                <option value="standard">Standard</option>
+                <option value="compact">Compact</option>
+              </select>
+            </label>
+            <label class="full-span">
+              Skills
+              <textarea id="skills" name="skills" rows="4" placeholder="Write one skill per line&#10;JavaScript&#10;React&#10;Node.js&#10;SQL"></textarea>
+            </label>
+            <label class="full-span">
+              Experience
+              <textarea id="experience" name="experience" rows="6" placeholder="Write one point per line&#10;Senior Software Engineer - Orbit Labs (2023 - Present)&#10;Built REST APIs used by 50K+ users&#10;Reduced page load time by 32%"></textarea>
+            </label>
+            <div class="full-span inline-actions">
+              <button id="rewriteBulletsButton" class="ghost-button" type="button">Rewrite Experience Bullets</button>
+              <button class="ghost-button" type="button" data-clear-section="experience">Clear Experience</button>
+            </div>
+            <label class="full-span">
+              Education
+              <textarea id="education" name="education" rows="4" placeholder="Write one education item per line&#10;B.Tech in Computer Science - ABC University"></textarea>
+            </label>
+            <label class="full-span">
+              Certifications / Achievements
+              <textarea id="achievements" name="achievements" rows="4" placeholder="Write one item per line&#10;AWS Certified Developer&#10;Employee of the Quarter"></textarea>
+            </label>
+          </div>
+
+          <div class="section-manager">
+            <p class="section-manager-title">Show or hide sections in the final resume</p>
+            <div id="sectionToggleList" class="section-toggles"></div>
+          </div>
+
+          <div class="form-actions">
+            <button id="submitButton" class="primary-button" type="submit">Save Resume</button>
+            <button id="deleteButton" class="danger-button" type="button" hidden>Delete Current</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel dashboard-panel">
+        <div class="panel-block">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Dashboard</p>
+              <h2>Your Resume Library</h2>
+            </div>
+          </div>
+
+          <label class="search-field">
+            Search resumes
+            <input id="searchInput" type="search" placeholder="Search by name or role">
+          </label>
+
+          <div id="resumeList" class="resume-list"></div>
+        </div>
+
+        <div class="panel-block">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">ATS Match</p>
+              <h2>Resume Score</h2>
+            </div>
+          </div>
+
+          <label class="search-field">
+            Paste job description
+            <textarea id="jobDescription" rows="8" placeholder="Paste the job description here to compare keywords and improve ATS match."></textarea>
+          </label>
+
+          <div id="atsInsights" class="ats-insights"></div>
+          <div id="fitInsights" class="ats-insights"></div>
+        </div>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="panel-header">
+          <div>
+            <p class="section-label">Preview</p>
+            <h2 id="previewTitle">Live Template Preview</h2>
+          </div>
+          <button id="previewExitButton" class="ghost-button" type="button" hidden>Exit Preview</button>
+        </div>
+        <article id="resumePreview" class="resume-preview">
+          <div class="preview-empty">
+            <h3>Your resume preview will appear here</h3>
+            <p>Fill the editor or load the sample resume to start.</p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="resume-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
